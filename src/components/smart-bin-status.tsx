@@ -21,7 +21,7 @@ const StatusIndicator = ({ status }: { status: BinStatus }) => {
     <div className="relative flex items-center justify-center w-48 h-48">
       <div
         className={cn(
-          'absolute rounded-full animate-water-pulse',
+          'absolute rounded-full w-full h-full animate-water-pulse',
           isFilled ? 'bg-accent/30' : 'bg-primary/30'
         )}
       />
