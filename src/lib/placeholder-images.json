@@ -3,13 +3,13 @@
     {
       "id": "neat_bins",
       "description": "Neatly arranged wastebins in a clean environment.",
-      "imageUrl": "https://images.unsplash.com/photo-1604187351574-c75ca79f5807?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZWF0JTIwd2FzdGViaW5zfGVufDB8fHx8MTc2Mzk1NTUyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "neat wastebins"
     },
     {
       "id": "overflowing_bin",
       "description": "An overflowing dustbin in a rough, urban setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1596289523436-13a05c3c8b44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvdmVyZmxvd2luZyUyMGR1c3RiaW58ZW58MHx8fHwxNzYzOTU1NTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1605600659908-0ef719419d41?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "overflowing dustbin"
     }
   ]

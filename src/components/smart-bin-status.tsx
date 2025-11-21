@@ -164,7 +164,7 @@ export default function SmartBinStatus() {
           </Button>
         </CardContent>
       </Card>
-      <audio ref={audioRef} src="https://www.soundjay.com/buttons/sounds/beep-01a.mp3" />
+      <audio ref={audioRef} src="https://www.soundjay.com/phone/sounds/telephone-ring-03b.mp3" />
     </div>
   );
 }
