@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "clean_view",
+      "description": "A pristine, clean natural landscape representing an empty bin.",
+      "imageUrl": "https://images.unsplash.com/photo-1601362028954-26e5bb7aa2b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcmlzdGluZSUyMG5hdHVyZXxlbnwwfHx8fDE3NjM2OTk2Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pristine nature"
+    },
+    {
+      "id": "full_view",
+      "description": "An overflowing landfill representing a full bin.",
+      "imageUrl": "https://images.unsplash.com/photo-1600807037723-aebc298def93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvdmVyZmxvd2luZyUyMGxhbmRmaWxsfGVufDB8fHx8MTc2MzY5OTY2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "overflowing landfill"
+    }
+  ]
 }

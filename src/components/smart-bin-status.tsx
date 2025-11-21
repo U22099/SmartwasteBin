@@ -1,12 +1,14 @@
 'use client';
 
 import useSWR from 'swr';
+import Image from 'next/image';
 import { AlertCircle, Trash, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
@@ -16,10 +18,10 @@ const StatusIndicator = ({ status }: { status: BinStatus }) => {
   const isFilled = status === 'Filled';
 
   return (
-    <div className="relative flex items-center justify-center">
+    <div className="relative flex items-center justify-center w-48 h-48">
       <div
         className={cn(
-          'absolute rounded-full w-48 h-48 animate-pulse-slow transition-colors duration-1000',
+          'absolute rounded-full animate-water-pulse',
           isFilled ? 'bg-accent/30' : 'bg-primary/30'
         )}
       />
@@ -42,15 +44,15 @@ const StatusIndicator = ({ status }: { status: BinStatus }) => {
 const StatusSkeleton = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
-      <Card className="w-full max-w-md shadow-2xl bg-card border-border">
+      <Card className="w-full max-w-md shadow-2xl bg-card/80 border-border backdrop-blur-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-headline text-card-foreground">
             SmartBin Monitor
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
-          <div className="relative flex items-center justify-center">
-            <Skeleton className="absolute rounded-full w-48 h-48 bg-muted" />
+          <div className="relative flex items-center justify-center w-48 h-48">
+            <Skeleton className="absolute rounded-full w-full h-full bg-muted" />
             <Skeleton className="rounded-full w-36 h-36 bg-muted" />
           </div>
           <div className="text-center space-y-2">
@@ -72,6 +74,8 @@ export default function SmartBinStatus() {
   const status: BinStatus = data?.status || 'Not Filled';
   const isFilled = status === 'Filled';
 
+  const backgroundImage = isFilled ? PlaceHolderImages[1] : PlaceHolderImages[0];
+
   const toggleStatus = async () => {
     const newStatus = isFilled ? 'Not Filled' : 'Filled';
     try {
@@ -80,7 +84,7 @@ export default function SmartBinStatus() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus }),
       });
-      mutate();
+      mutate({ status: newStatus }, false);
     } catch (e) {
       console.error("Failed to update status");
     }
@@ -99,12 +103,24 @@ export default function SmartBinStatus() {
       </div>
     );
   }
-  
+
   if (!data) return <StatusSkeleton />;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
-      <Card className="w-full max-w-md shadow-2xl group bg-card border-border backdrop-blur-sm bg-opacity-80">
+    <div className="relative flex flex-col items-center justify-center min-h-screen p-4 text-white overflow-hidden">
+        {backgroundImage && (
+             <Image
+                src={backgroundImage.imageUrl}
+                alt={backgroundImage.description}
+                data-ai-hint={backgroundImage.imageHint}
+                fill
+                className="object-cover -z-10 transition-opacity duration-1000"
+                quality={80}
+            />
+        )}
+        <div className="absolute inset-0 bg-black/50 -z-10" />
+
+      <Card className="w-full max-w-md shadow-2xl group bg-card/80 border-border backdrop-blur-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-headline text-card-foreground">
             SmartBin Monitor
