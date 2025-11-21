@@ -1,3 +1,9 @@
+import SmartBinStatus from '@/components/smart-bin-status';
+
 export default function Home() {
-  return <></>;
+  return (
+    <main>
+      <SmartBinStatus />
+    </main>
+  );
 }
