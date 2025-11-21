@@ -108,19 +108,24 @@ export default function SmartBinStatus() {
 
   return (
     <div className="relative flex flex-col items-center justify-center min-h-screen p-4 text-white overflow-hidden">
-        {backgroundImage && (
-             <Image
-                src={backgroundImage.imageUrl}
-                alt={backgroundImage.description}
-                data-ai-hint={backgroundImage.imageHint}
-                fill
-                className="object-cover -z-10 transition-opacity duration-1000"
-                quality={80}
-            />
+      {backgroundImage && (
+        <Image
+          src={backgroundImage.imageUrl}
+          alt={backgroundImage.description}
+          data-ai-hint={backgroundImage.imageHint}
+          fill
+          className="object-cover -z-20 transition-opacity duration-1000"
+          quality={80}
+        />
+      )}
+      <div
+        className={cn(
+          'absolute inset-0 -z-10 transition-colors duration-1000 backdrop-blur-sm',
+          isFilled ? 'bg-accent/20' : 'bg-primary/20'
         )}
-        <div className="absolute inset-0 bg-black/50 -z-10" />
+      />
 
-      <Card className="w-full max-w-md shadow-2xl group bg-card/80 border-border backdrop-blur-sm">
+      <Card className="w-full max-w-md shadow-2xl group bg-card/80 border-border backdrop-blur-md">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-headline text-card-foreground">
             SmartBin Monitor
