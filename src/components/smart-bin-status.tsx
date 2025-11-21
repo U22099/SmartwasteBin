@@ -19,13 +19,13 @@ const StatusIndicator = ({ status }: { status: BinStatus }) => {
     <div className="relative flex items-center justify-center">
       <div
         className={cn(
-          'absolute rounded-full w-48 h-48 animate-pulse transition-colors duration-500',
-          isFilled ? 'bg-accent/50' : 'bg-primary/50'
+          'absolute rounded-full w-48 h-48 animate-pulse-slow transition-colors duration-1000',
+          isFilled ? 'bg-accent/30' : 'bg-primary/30'
         )}
       />
       <div
         className={cn(
-          'flex items-center justify-center rounded-full w-36 h-36 transition-colors duration-500',
+          'flex items-center justify-center rounded-full w-36 h-36 transition-colors duration-1000 transform group-hover:scale-110',
           isFilled ? 'bg-accent' : 'bg-primary'
         )}
       >
@@ -41,23 +41,23 @@ const StatusIndicator = ({ status }: { status: BinStatus }) => {
 
 const StatusSkeleton = () => {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
-      <Card className="w-full max-w-md shadow-2xl">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
+      <Card className="w-full max-w-md shadow-2xl bg-card border-border">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-headline">
+          <CardTitle className="text-3xl font-headline text-card-foreground">
             SmartBin Monitor
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
           <div className="relative flex items-center justify-center">
-            <Skeleton className="absolute rounded-full w-48 h-48" />
-            <Skeleton className="rounded-full w-36 h-36" />
+            <Skeleton className="absolute rounded-full w-48 h-48 bg-muted" />
+            <Skeleton className="rounded-full w-36 h-36 bg-muted" />
           </div>
           <div className="text-center space-y-2">
-            <Skeleton className="h-7 w-40 mx-auto" />
-            <Skeleton className="h-10 w-48 mx-auto" />
+            <Skeleton className="h-7 w-40 mx-auto bg-muted" />
+            <Skeleton className="h-10 w-48 mx-auto bg-muted" />
           </div>
-          <Skeleton className="h-10 w-48 mt-4" />
+          <Skeleton className="h-10 w-48 mt-4 bg-muted" />
         </CardContent>
       </Card>
     </div>
@@ -88,7 +88,7 @@ export default function SmartBinStatus() {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center min-h-screen p-4">
+      <div className="flex items-center justify-center min-h-screen p-4 bg-background">
         <Alert variant="destructive" className="max-w-md">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>Error</AlertTitle>
@@ -103,10 +103,10 @@ export default function SmartBinStatus() {
   if (!data) return <StatusSkeleton />;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4">
-      <Card className="w-full max-w-md shadow-2xl">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 bg-background">
+      <Card className="w-full max-w-md shadow-2xl group bg-card border-border backdrop-blur-sm bg-opacity-80">
         <CardHeader className="text-center">
-          <CardTitle className="text-3xl font-headline">
+          <CardTitle className="text-3xl font-headline text-card-foreground">
             SmartBin Monitor
           </CardTitle>
         </CardHeader>
@@ -116,14 +116,14 @@ export default function SmartBinStatus() {
             <p className="text-xl text-muted-foreground">Current Status:</p>
             <p
               className={cn(
-                'text-4xl font-bold transition-colors duration-500',
+                'text-4xl font-bold transition-colors duration-1000',
                 isFilled ? 'text-accent' : 'text-primary'
               )}
             >
               {status}
             </p>
           </div>
-          <Button onClick={toggleStatus} variant="secondary" className="mt-4">
+          <Button onClick={toggleStatus} variant="secondary" className="mt-4 transition-transform transform hover:scale-105">
             Simulate Status Change
           </Button>
         </CardContent>
