@@ -13,10 +13,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
-type BinStatus = 'Filled' | 'Not Filled';
-
-const StatusIndicator = ({ status }: { status: BinStatus }) => {
-  const isFilled = status === 'Filled';
+const StatusIndicator = ({ empty }: { empty: boolean }) => {
+  const isFilled = !empty;
 
   return (
     <div className="relative flex items-center justify-center w-48 h-48">
@@ -68,15 +66,15 @@ const StatusSkeleton = () => {
 };
 
 export default function SmartBinStatus() {
-  const { data, error, mutate } = useSWR('/api/bin-status', fetcher, {
+  const { data, error } = useSWR('/api/bin-status', fetcher, {
     refreshInterval: 5000,
   });
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isMuted, setIsMuted] = useState(false);
 
 
-  const status: BinStatus = data?.status || 'Not Filled';
-  const isFilled = status === 'Filled';
+  const empty: boolean = data?.empty;
+  const isFilled = !empty;
 
   useEffect(() => {
     if (audioRef.current) {
@@ -91,20 +89,6 @@ export default function SmartBinStatus() {
   }, [isFilled, isMuted]);
 
   const backgroundImage = isFilled ? PlaceHolderImages.find(img => img.id === 'overflowing_bin') : PlaceHolderImages.find(img => img.id === 'neat_bins');
-
-  const toggleStatus = async () => {
-    const newStatus = isFilled ? 'Not Filled' : 'Filled';
-    try {
-      await fetch('/api/bin-status', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: newStatus }),
-      });
-      mutate({ status: newStatus }, false);
-    } catch (e) {
-      console.error("Failed to update status");
-    }
-  };
 
   if (error) {
     return (
@@ -158,7 +142,7 @@ export default function SmartBinStatus() {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-center gap-8">
-          <StatusIndicator status={status} />
+          <StatusIndicator empty={empty} />
           <div className="text-center">
             <p className="text-xl text-muted-foreground">Current Status:</p>
             <p
@@ -167,12 +151,12 @@ export default function SmartBinStatus() {
                 isFilled ? 'text-accent' : 'text-primary'
               )}
             >
-              {status}
+              {empty ? 'Empty' : 'Filled'}
             </p>
           </div>
         </CardContent>
       </Card>
-      <audio ref={audioRef} src="https://www.soundjay.com/phone/sounds/telephone-ring-03b.mp3" />
+      <audio ref={audioRef} muted={isMuted} src="https://www.soundjay.com/phone/sounds/telephone-ring-03b.mp3" />
     </div>
   );
 }
