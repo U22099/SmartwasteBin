@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import useSWR from 'swr';
 import Image from 'next/image';
 import { AlertCircle, Trash, Trash2 } from 'lucide-react';
@@ -70,11 +71,25 @@ export default function SmartBinStatus() {
   const { data, error, mutate } = useSWR('/api/bin-status', fetcher, {
     refreshInterval: 5000,
   });
+  const audioRef = useRef<HTMLAudioElement>(null);
+
 
   const status: BinStatus = data?.status || 'Not Filled';
   const isFilled = status === 'Filled';
 
-  const backgroundImage = isFilled ? PlaceHolderImages[1] : PlaceHolderImages[0];
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isFilled) {
+        audioRef.current.loop = true;
+        audioRef.current.play().catch(e => console.error("Audio play failed:", e));
+      } else {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+    }
+  }, [isFilled]);
+
+  const backgroundImage = isFilled ? PlaceHolderImages.find(img => img.id === 'overflowing_bin') : PlaceHolderImages.find(img => img.id === 'neat_bins');
 
   const toggleStatus = async () => {
     const newStatus = isFilled ? 'Not Filled' : 'Filled';
@@ -149,6 +164,7 @@ export default function SmartBinStatus() {
           </Button>
         </CardContent>
       </Card>
+      <audio ref={audioRef} src="https://www.soundjay.com/buttons/sounds/beep-01a.mp3" />
     </div>
   );
 }

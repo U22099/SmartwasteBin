@@ -1,16 +1,16 @@
 {
   "placeholderImages": [
     {
-      "id": "clean_view",
-      "description": "A pristine, clean natural landscape representing an empty bin.",
-      "imageUrl": "https://images.unsplash.com/photo-1601362028954-26e5bb7aa2b7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcmlzdGluZSUyMG5hdHVyZXxlbnwwfHx8fDE3NjM2OTk2Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pristine nature"
+      "id": "neat_bins",
+      "description": "Neatly arranged wastebins in a clean environment.",
+      "imageUrl": "https://images.unsplash.com/photo-1604187351574-c75ca79f5807?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxuZWF0JTIwd2FzdGViaW5zfGVufDB8fHx8MTc2Mzk1NTUyMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neat wastebins"
     },
     {
-      "id": "full_view",
-      "description": "An overflowing landfill representing a full bin.",
-      "imageUrl": "https://images.unsplash.com/photo-1600807037723-aebc298def93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxvdmVyZmxvd2luZyUyMGxhbmRmaWxsfGVufDB8fHx8MTc2MzY5OTY2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "overflowing landfill"
+      "id": "overflowing_bin",
+      "description": "An overflowing dustbin in a rough, urban setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1596289523436-13a05c3c8b44?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvdmVyZmxvd2luZyUyMGR1c3RiaW58ZW58MHx8fHwxNzYzOTU1NTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "overflowing dustbin"
     }
   ]
 }
