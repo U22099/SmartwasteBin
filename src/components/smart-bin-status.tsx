@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import useSWR from 'swr';
 import Image from 'next/image';
-import { AlertCircle, Trash, Trash2 } from 'lucide-react';
+import { AlertCircle, Trash, Trash2, Volume2, VolumeX } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -72,6 +72,7 @@ export default function SmartBinStatus() {
     refreshInterval: 5000,
   });
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [isMuted, setIsMuted] = useState(false);
 
 
   const status: BinStatus = data?.status || 'Not Filled';
@@ -79,7 +80,7 @@ export default function SmartBinStatus() {
 
   useEffect(() => {
     if (audioRef.current) {
-      if (isFilled) {
+      if (isFilled && !isMuted) {
         audioRef.current.loop = true;
         audioRef.current.play().catch(e => console.error("Audio play failed:", e));
       } else {
@@ -87,7 +88,7 @@ export default function SmartBinStatus() {
         audioRef.current.currentTime = 0;
       }
     }
-  }, [isFilled]);
+  }, [isFilled, isMuted]);
 
   const backgroundImage = isFilled ? PlaceHolderImages.find(img => img.id === 'overflowing_bin') : PlaceHolderImages.find(img => img.id === 'neat_bins');
 
@@ -140,6 +141,16 @@ export default function SmartBinStatus() {
         )}
       />
 
+      <Button
+        variant="ghost"
+        size="icon"
+        className="absolute top-4 right-4 text-white/80 hover:text-white hover:bg-white/10"
+        onClick={() => setIsMuted(!isMuted)}
+      >
+        {isMuted ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
+        <span className="sr-only">{isMuted ? 'Unmute' : 'Mute'}</span>
+      </Button>
+
       <Card className="w-full max-w-md shadow-2xl group bg-card/80 border-border backdrop-blur-md">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-headline text-card-foreground">
@@ -159,9 +170,6 @@ export default function SmartBinStatus() {
               {status}
             </p>
           </div>
-          <Button onClick={toggleStatus} variant="secondary" className="mt-4 transition-transform transform hover:scale-105">
-            Simulate Status Change
-          </Button>
         </CardContent>
       </Card>
       <audio ref={audioRef} src="https://www.soundjay.com/phone/sounds/telephone-ring-03b.mp3" />
